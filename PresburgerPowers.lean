@@ -1,2 +1,11 @@
 import PresburgerPowers.Statement
-import PresburgerPowers.Soundness
+import PresburgerPowers.Soundness.Defs
+import PresburgerPowers.Soundness.ReadA
+import PresburgerPowers.Soundness.ReadB
+import PresburgerPowers.Soundness.ReadBPow
+import PresburgerPowers.Soundness.ReadC
+import PresburgerPowers.Soundness.ReadD
+import PresburgerPowers.Soundness.BlockUnique
+import PresburgerPowers.Soundness.Trans
+import PresburgerPowers.Soundness.Clause
+import PresburgerPowers.Soundness.Sound
