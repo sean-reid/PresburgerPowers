@@ -1,5 +1,6 @@
 name = "PresburgerPowers"
 defaultTargets = ["PresburgerPowers"]
+testDriver = "Examples"
 
 [leanOptions]
 autoImplicit = false
@@ -11,4 +12,9 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "PresburgerPowers"
+allowNonModules = true
+
+[[lean_lib]]
+name = "Examples"
+roots = ["PresburgerPowers.Examples"]
 allowNonModules = true
