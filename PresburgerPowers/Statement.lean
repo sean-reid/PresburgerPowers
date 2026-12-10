@@ -4,8 +4,8 @@ import Mathlib
 # The statement
 
 Definitions of two-counter machines, of the sentence `Φ_M` of the paper, read in
-`⟨ℤ; 0, 1, <, +, α^ℕ, β^ℕ⟩`, and the main theorem: `Φ_M` holds exactly when `M` halts from
-`(0, 0, 0)`, given the bound of Matveev's theorem as a hypothesis.
+`⟨ℤ; 0, 1, <, +, α^ℕ, β^ℕ⟩`, and of the bound of Matveev's theorem, which the main theorem in
+`Main.lean` takes as a hypothesis.
 
 The atoms are evaluated in `ℚ`, so they read as displayed in the paper, with `Y₀ β^{-3-q}`
 written `Y₀ / β ^ (3 + q)`. Every variable ranges over a set of powers, whose elements are
@@ -162,13 +162,5 @@ def MatveevBound (α β : ℕ) : Prop :=
 /-- `α` and `β` are multiplicatively independent. -/
 def MulIndependent (α β : ℕ) : Prop :=
   ∀ m n : ℕ, α ^ m = β ^ n → m = 0 ∧ n = 0
-
-/-! ## The theorem -/
-
-/-- Theorem A of the paper, as a reduction: for multiplicatively independent `α, β > 1`,
-`Φ_M` holds in `⟨ℤ; 0, 1, <, +, α^ℕ, β^ℕ⟩` exactly when `M` halts from `(0, 0, 0)`. -/
-theorem phi_iff_halts (α β : ℕ) (hα : 1 < α) (hβ : 1 < β) (hind : MulIndependent α β)
-    (hB : MatveevBound α β) (M : Machine) : Phi α β M ↔ M.Halts := by
-  sorry
 
 end PresburgerPowers
