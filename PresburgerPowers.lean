@@ -22,3 +22,9 @@ import PresburgerPowers.Completeness.Nest
 import PresburgerPowers.Completeness.Place
 import PresburgerPowers.Completeness.Complete
 import PresburgerPowers.Main
+import PresburgerPowers.Sentences
+import PresburgerPowers.Corollary.Syntax
+import PresburgerPowers.Corollary.Upper
+import PresburgerPowers.Corollary.Hard
+import PresburgerPowers.Corollary
+import PresburgerPowers.Undecidable
