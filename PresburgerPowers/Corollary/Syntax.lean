@@ -1,4 +1,6 @@
-import PresburgerPowers.Sentences
+import PresburgerPowers.Corollary.Syntax.Matrix
+import PresburgerPowers.Corollary.Syntax.Reindex
+import PresburgerPowers.Corollary.Syntax.MatrixPrimrec
 
 namespace PresburgerPowers
 
