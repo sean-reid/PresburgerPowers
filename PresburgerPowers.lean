@@ -22,3 +22,5 @@ import PresburgerPowers.Completeness.Nest
 import PresburgerPowers.Completeness.Place
 import PresburgerPowers.Completeness.Complete
 import PresburgerPowers.Main
+import PresburgerPowers.Sentences
+import PresburgerPowers.Corollary
