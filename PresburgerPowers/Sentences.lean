@@ -5,45 +5,51 @@ import PresburgerPowers.Statement
 
 The sentences of the corollary, their truth in `⟨ℤ; 0, 1, <, +, α^ℕ, β^ℕ⟩`, and the two
 results the paper cites for it and does not prove: Minsky's theorem and the decidability of the
-existential theory. Sentences and programs are numbered through `Encodable`.
+existential theory.
 
 A sentence of the first prefix is `∃ Y₀ Yₛ ∈ β^ℕ ∀ Ȳ ∈ (β^ℕ)^5 ∀ Ā ∈ (α^ℕ)^2 φ` with `φ`
 quantifier-free; it is given by `φ` alone, in the variables `x₀, …, x₈` read as
 `Y₀, Yₛ, Y₁, …, Y₅, A₁, A₂`. The sentence of the second prefix given by `φ` is
 `∀ Y₀ Yₛ ∃ Ȳ ∃ Ā ¬φ` with the same sorts.
+
+A quantifier-free formula is written in postfix: a list of operations, each an atom, `¬` or `∧`,
+read left to right on a stack. A term over `{0, 1, +}` is a sum `c + Σ aᵢ xᵢ` with natural
+`c` and `aᵢ`, which is how any such term reads once `1 + ⋯ + 1` and `x + ⋯ + x` are collected.
+Every type here is built from `ℕ`, `Bool`, products, sums, `Fin 9 → ℕ` and lists, so Mathlib's
+`Primcodable` instances number them.
 -/
 
 namespace PresburgerPowers
 
-/-- Terms over `{0, 1, +}` in the variables `x₀, …, x₈`. -/
-inductive Term where
-  | var (i : Fin 9)
-  | zero
-  | one
-  | add (s t : Term)
-  deriving Encodable
+/-- The term `c + Σ aᵢ xᵢ` as `(a, c)`. -/
+abbrev Lin := (Fin 9 → ℕ) × ℕ
 
-/-- Quantifier-free formulas over `{0, 1, <, +}`, built from `<` and `=` with `¬` and `∧`. -/
-inductive Formula where
-  | lt (s t : Term)
-  | eq (s t : Term)
-  | not (φ : Formula)
-  | and (φ ψ : Formula)
-  deriving Encodable
+/-- An operation of a postfix formula: `inl (true, s, t)` is the atom `s < t`, `inl (false, s, t)`
+the atom `s = t`, `inr true` is `¬` and `inr false` is `∧`. -/
+abbrev Op := (Bool × Lin × Lin) ⊕ Bool
+
+/-- A quantifier-free formula over `{0, 1, <, +}` in postfix. -/
+abbrev Formula := List Op
 
 /-- The value of a term at an assignment of integers to the variables. -/
-def Term.eval (v : Fin 9 → ℤ) : Term → ℤ
-  | .var i => v i
-  | .zero => 0
-  | .one => 1
-  | .add s t => s.eval v + t.eval v
+def Lin.eval (v : Fin 9 → ℤ) (t : Lin) : ℤ :=
+  (t.2 : ℤ) + ∑ i, (t.1 i : ℤ) * v i
 
-/-- A formula holds at an assignment. -/
-def Formula.Holds (v : Fin 9 → ℤ) : Formula → Prop
-  | .lt s t => s.eval v < t.eval v
-  | .eq s t => s.eval v = t.eval v
-  | .not φ => ¬φ.Holds v
-  | .and φ ψ => φ.Holds v ∧ ψ.Holds v
+/-- One operation on the stack of truth values; `none` when the stack runs short. -/
+def Op.step (v : Fin 9 → ℤ) : Op → Option (List Prop) → Option (List Prop)
+  | _, none => none
+  | .inl (true, s, t), some st => some ((Lin.eval v s < Lin.eval v t) :: st)
+  | .inl (false, s, t), some st => some ((Lin.eval v s = Lin.eval v t) :: st)
+  | .inr true, some (p :: st) => some ((¬p) :: st)
+  | .inr false, some (p :: q :: st) => some ((q ∧ p) :: st)
+  | .inr _, some _ => none
+
+/-- A formula holds at an assignment: run left to right from the empty stack, it leaves exactly
+one truth value, and that value is true. A formula that does not leave one value is false. -/
+def Formula.Holds (v : Fin 9 → ℤ) (φ : Formula) : Prop :=
+  match φ.foldl (fun st o => Op.step v o st) (some []) with
+  | some [p] => p
+  | _ => False
 
 /-- The assignment `Y₀ = β^y₀`, `Yₛ = β^yₛ`, `Yₖ = β^(y k)`, `Aₖ = α^(a k)`. -/
 def assign (α β y₀ yₛ : ℕ) (y : Fin 5 → ℕ) (a : Fin 2 → ℕ) : Fin 9 → ℤ :=
@@ -58,23 +64,15 @@ def TrueEA (α β : ℕ) (φ : Formula) : Prop :=
 def TrueAE (α β : ℕ) (φ : Formula) : Prop :=
   ∀ y₀ yₛ : ℕ, ∃ (y : Fin 5 → ℕ) (a : Fin 2 → ℕ), ¬φ.Holds (assign α β y₀ yₛ y a)
 
-/-- The numbers of the true sentences of the first prefix. -/
-def trueEA (α β : ℕ) (n : ℕ) : Prop :=
-  ∃ φ : Formula, Encodable.decode n = some φ ∧ TrueEA α β φ
-
-/-- The numbers of the true sentences of the second prefix. -/
-def trueAE (α β : ℕ) (n : ℕ) : Prop :=
-  ∃ φ : Formula, Encodable.decode n = some φ ∧ TrueAE α β φ
-
 /-! ## Completeness under many-one reductions -/
 
-/-- `p` is `Σ₁`-complete: r.e., and every r.e. set many-one reduces to it. -/
-def SigmaOneComplete (p : ℕ → Prop) : Prop :=
+/-- `p` is `Σ₁`-complete: r.e., and every r.e. set of naturals many-one reduces to it. -/
+def SigmaOneComplete {σ : Type} [Primcodable σ] (p : σ → Prop) : Prop :=
   REPred p ∧ ∀ q : ℕ → Prop, REPred q → ManyOneReducible q p
 
 /-- `p` is `Π₁`-complete: its complement is `Σ₁`-complete. -/
-def PiOneComplete (p : ℕ → Prop) : Prop :=
-  SigmaOneComplete fun n => ¬p n
+def PiOneComplete {σ : Type} [Primcodable σ] (p : σ → Prop) : Prop :=
+  SigmaOneComplete fun x => ¬p x
 
 /-! ## Programs -/
 
@@ -109,8 +107,7 @@ def MinskyHard : Prop :=
 /-- The consequence of [klnow, Theorem 1] the paper uses: with powers of `β` put for `Y₀` and
 `Yₛ`, whether `∃ Ȳ ∃ Ā ¬φ` is true is decidable. -/
 def ExistentialDecidable (α β : ℕ) : Prop :=
-  ComputablePred fun x : ℕ × ℕ × ℕ =>
-    ∃ φ : Formula, Encodable.decode x.1 = some φ ∧
-      ∃ (y : Fin 5 → ℕ) (a : Fin 2 → ℕ), ¬φ.Holds (assign α β x.2.1 x.2.2 y a)
+  ComputablePred fun x : Formula × ℕ × ℕ =>
+    ∃ (y : Fin 5 → ℕ) (a : Fin 2 → ℕ), ¬x.1.Holds (assign α β x.2.1 x.2.2 y a)
 
 end PresburgerPowers
