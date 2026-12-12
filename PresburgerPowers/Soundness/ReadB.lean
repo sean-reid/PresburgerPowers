@@ -28,7 +28,7 @@ lemma readB_int_gap (w : ℤ) (h0 : (0 : ℚ) < w) (h1 : (w : ℚ) < 1) : False 
   have b : w < 1 := by exact_mod_cast h1
   omega
 
-/-- Lemma 4.1(b). -/
+/-- Lemma 5.1(b). -/
 theorem read_b (hβ : 1 < β) (hY₀ : Y₀ = (β : ℚ) ^ n₀) (hn₀ : 2 + M.R ≤ n₀) (hY : IsPow β Y)
     (hA : IsPow α A) (hC : IsPow β C) (q : Fin M.R) {X₁ X₂ : ℚ} (h₁ : IsZPow β X₁)
     (h₂ : IsZPow β X₂) :

@@ -375,7 +375,7 @@ private lemma tr_init_iff (hβ : 1 < β) (hY₀ : Y₀ = (β : ℚ) ^ n₀) {X�
     · rintro ⟨h1, h2, h3⟩
       exact ⟨h1.symm, by omega, by omega⟩
 
-/-- Lemma 4.2. -/
+/-- Lemma 5.2. -/
 theorem trans (hα : 1 < α) (hβ : 1 < β) (hY₀ : Y₀ = (β : ℚ) ^ n₀) (hn₀ : 2 + M.R ≤ n₀)
     {Y A C X₁ X₂ A₂ C₂ : ℚ} {x : M.Config} (hY : IsPow β Y)
     (h : Block α β M Y₀ Y A C X₁ X₂ x) (hA₂ : IsPow α A₂) (hC₂ : IsPow β C₂)

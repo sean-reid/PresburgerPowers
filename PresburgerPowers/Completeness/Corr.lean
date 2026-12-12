@@ -519,7 +519,7 @@ lemma corr_det_of_win {α β : ℕ} (hα : 2 ≤ α) (hβ : 2 ≤ β) (d e q R c
     rw [h2]
     exact mul_lt_mul_of_pos_left hxp hY
 
-/-- Lemma 5.1, first claim: `Y = β^{n₀+d}` is tagged with pointer `β^{n₀+d-e}` and
+/-- Lemma 6.1, first claim: `Y = β^{n₀+d}` is tagged with pointer `β^{n₀+d-e}` and
 `dec(Y) = P` iff `1 ≤ e ≤ d` and `{(n₀+d)θ} ∈ G_d(e, P)`. -/
 theorem corr {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (hind : MulIndependent α β) {M : Machine}
     {n₀ : ℕ} (hn₀ : 2 + M.R ≤ n₀) {d : ℕ} (hd : 1 ≤ d) (e : ℕ) (P : M.Config) :

@@ -274,7 +274,7 @@ private lemma delta_le_B (a K C_U x ℓ : ℝ) (ha : 0 < a) (hx : 0 ≤ x) (hℓ
   linarith
 
 set_option maxHeartbeats 4000000 in
-/-- Lemma 5.2 for a single pair `(m, e)`. -/
+/-- Lemma 6.2 for a single pair `(m, e)`. -/
 private lemma form_pt {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (cB : ℝ) (hcB1 : 1 ≤ cB)
     (hcB : ∀ (r : ℚ) (N₀ N : ℕ) (k n : ℤ), 0 < r → 2 ≤ N₀ → height r ≤ N₀ → 2 ≤ N →
       |k| ≤ N → |n| ≤ N →
@@ -480,7 +480,7 @@ private lemma form_pt {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (cB : ℝ) (hc
       · left; rw [hY2]; exact h
       · right; exact h
 
-/-- Lemma 5.2. -/
+/-- Lemma 6.2. -/
 theorem form {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (hind : MulIndependent α β)
     (hB : MatveevBound α β) : ∃ C_U : ℝ, 1 ≤ C_U ∧ FormBound α β C_U := by
   obtain ⟨μ, c, hμ1, hc, hmeas⟩ := measure hα hβ hind hB

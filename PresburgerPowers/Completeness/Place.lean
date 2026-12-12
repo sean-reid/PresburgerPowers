@@ -287,7 +287,7 @@ lemma place_inv {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (hind : MulIndepende
         exact hchk
 
 
-/-- Theorem 5.8: configurations `P 1, …, P s` whose sizes move by at most one per step get an
+/-- Theorem 6.8: configurations `P 1, …, P s` whose sizes move by at most one per step get an
 `n₀ ≥ 2 + R` and levels `0 = d 0 < d 1 < … < d s` with `n₀θ + d_j θ ∈ G_{d_j}(d_j - d_{j-1}, P_j)`
 modulo `1`, and `n₀θ ∉ T_d` for every other `d < d s`. -/
 theorem place {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (hind : MulIndependent α β)

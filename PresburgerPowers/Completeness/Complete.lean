@@ -50,7 +50,7 @@ lemma cp_block_of_G {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (hind : MulIndep
   obtain ⟨A, X₁, X₂, hB⟩ := (corr hα hβ hind hn₀ hd e P).mpr ⟨he, hed, hmem'⟩
   exact ⟨A, X₁, X₂, hB⟩
 
-/-- Proposition 6.1: if `M` halts from `(0, 0, 0)`, `Φ_M` holds. -/
+/-- Proposition 7.1: if `M` halts from `(0, 0, 0)`, `Φ_M` holds. -/
 theorem phi_of_halts (α β : ℕ) (hα : 1 < α) (hβ : 1 < β) (hind : MulIndependent α β)
     (hB : MatveevBound α β) (M : Machine) (h : M.Halts) : Phi α β M := by
   have hβq : (1 : ℚ) < β := by exact_mod_cast hβ

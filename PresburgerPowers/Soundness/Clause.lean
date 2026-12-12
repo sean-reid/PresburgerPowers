@@ -32,7 +32,7 @@ private lemma cl_det_unique (hα : 1 < α) (hβ : 1 < β) {Y A C A' C' : ℚ} (h
   Prod.mk.inj ((read_a hα hβ hY).unique (y₁ := (A, C)) (y₂ := (A', C'))
     ⟨hA, hC, hdet⟩ ⟨hA', hC', hdet'⟩)
 
-/-- Lemma 4.3. -/
+/-- Lemma 5.3. -/
 theorem clause (hα : 1 < α) (hβ : 1 < β) (hY₀ : Y₀ = (β : ℚ) ^ n₀) (hn₀ : 2 + M.R ≤ n₀)
     {Yₛ : ℚ} (hYₛ : IsPow β Yₛ) (hlt : Y₀ < Yₛ) :
     PhiAt α β M Y₀ Yₛ ↔

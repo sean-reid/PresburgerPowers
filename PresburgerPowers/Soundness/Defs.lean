@@ -3,7 +3,7 @@ import PresburgerPowers.Statement
 /-!
 # Soundness
 
-Section 4 of the paper: if `Φ_M` holds, `M` halts from `(0, 0, 0)`. Throughout, `Y₀ = β^{n₀}` with
+Section 5 of the paper: if `Φ_M` holds, `M` halts from `(0, 0, 0)`. Throughout, `Y₀ = β^{n₀}` with
 `n₀ ≥ 2 + R`. Nothing here uses Matveev's bound or the independence of `α` and `β`.
 -/
 

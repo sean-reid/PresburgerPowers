@@ -214,7 +214,7 @@ private lemma kappa_ge {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (e : ℕ) :
 
 
 set_option maxHeartbeats 1000000 in
-/-- Lemma 5.7, with `w = d₀ + |P|`, `N = β^{C_A w}` and `ℓ = ℓ(N)`: from an open interval `I` of
+/-- Lemma 6.7, with `w = d₀ + |P|`, `N = β^{C_A w}` and `ℓ = ℓ(N)`: from an open interval `I` of
 length at least `η` meeting no `T_d` with `d₀ < d ≤ ℓ`, some `e' ∈ [N, 2N]` makes
 `G_{d₀+e'}(e', P) - (d₀+e')θ` a subset of `I` meeting no `T_d` with `d₀ < d < d₀ + e'`. -/
 theorem nest {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (hind : MulIndependent α β) {M : Machine}
