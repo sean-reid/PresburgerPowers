@@ -68,7 +68,7 @@ private lemma readC_contra (hβ2 : 2 ≤ β) (hY0 : 0 < Y₀) {p p' : Fin M.R} (
   exact readC_core (a := S β M Y₀ p') (T := Y₀ / (β : ℚ) ^ (3 + M.R)) (s := (A - Y) - C)
     (c := (β : ℚ) ^ k) hb2 ha hT (by linarith) hc (by linarith)
 
-/-- Lemma 4.1(c). -/
+/-- Lemma 5.1(c). -/
 theorem read_c (hβ : 1 < β) (hY₀ : Y₀ = (β : ℚ) ^ n₀) (hn₀ : 2 + M.R ≤ n₀) (hY : IsPow β Y)
     (hA : IsPow α A) (hC : IsPow β C) (q : Fin M.R) {X₁ X₂ : ℚ} (h₁ : IsZPow β X₁)
     (h₂ : IsZPow β X₂) (h : Pat β M Y₀ q Y A C X₁ X₂) :

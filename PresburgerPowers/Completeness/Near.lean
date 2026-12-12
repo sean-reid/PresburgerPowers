@@ -219,7 +219,7 @@ private lemma near_num_B (B L p : ℝ) (hB : 2 ≤ B) (hL : 0 < L) (hp : 0 < p) 
   rw [div_lt_iff₀ (by positivity)]
   linarith
 
-/-- Lemma 5.6: `G_{d₀}(e₀, P') - d₀θ` meets no `T_d` with `d₀ < d ≤ ℓ`. -/
+/-- Lemma 6.6: `G_{d₀}(e₀, P') - d₀θ` meets no `T_d` with `d₀ < d ≤ ℓ`. -/
 theorem near {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) {M : Machine} {C_U : ℝ}
     (hU : FormBound α β C_U) {e₀ d₀ l : ℕ} (P' : M.Config) (he₀ : 1 ≤ e₀) (hd₀ : e₀ ≤ d₀)
     (hl : 1 ≤ l) (hκ : 2 * κ α β e₀ < δ C_U l) (t : ℝ)

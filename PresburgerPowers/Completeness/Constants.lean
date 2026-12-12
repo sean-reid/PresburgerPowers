@@ -564,7 +564,7 @@ lemma G4core {a b β R μ c E x ηv e1 : ℝ} {w CA : ℕ} (ha : 0 < a) (hb : 0 
           + 4 * Real.log (1 + x * b) + ((w : ℝ) + 1) * b)) := hexp1
     _ ≤ Real.exp (x * b) := Real.exp_le_exp.2 hZ
 
-/-- Lemma 5.4. -/
+/-- Lemma 6.4. -/
 theorem constants {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (M : Machine) {μ c C_U : ℝ}
     (hμ : 1 ≤ μ) (hc : 0 < c) (hU : 1 ≤ C_U) : ∃ C_A : ℕ, ConstantsHold α β M μ c C_U C_A := by
   have hb : 0 < Real.log β := Real.log_pos (by exact_mod_cast hβ)

@@ -24,7 +24,7 @@ private lemma no_form_zero {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (hind : M
   have := (hind K m hnat).2
   omega
 
-/-- The irrationality measure (2) of the paper, from Lemma 2.2 with `r = 1` and `N₀ = 2`. -/
+/-- The irrationality measure (1) of the paper, from Lemma 2.2 with `r = 1` and `N₀ = 2`. -/
 theorem measure {α β : ℕ} (hα : 1 < α) (hβ : 1 < β) (hind : MulIndependent α β)
     (hB : MatveevBound α β) : ∃ μ c : ℝ, Measure α β μ c := by
   obtain ⟨cB, hcB1, hcB⟩ := hB

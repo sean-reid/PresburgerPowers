@@ -3,7 +3,7 @@ import PresburgerPowers.Soundness.Defs
 /-!
 # Completeness: definitions
 
-Sections 5 and 6 of the paper: if `M` halts from `(0, 0, 0)`, `Φ_M` holds. The circle `ℝ/ℤ` is
+Sections 6 and 7 of the paper: if `M` halts from `(0, 0, 0)`, `Φ_M` holds. The circle `ℝ/ℤ` is
 not a type here: a set of reals `S` is read modulo `1` through `ModIn t S`, which says that some
 integer translate of `t` lies in `S`.
 -/
@@ -82,17 +82,17 @@ noncomputable def η (M : Machine) (C_U : ℝ) (C_A w : ℕ) : ℝ :=
   min (1 / (2 * M.R * (ell α β C_U (β ^ (C_A * w)) : ℝ) ^ 2))
     ((β : ℝ) ^ (-((w + 1 : ℕ) : ℤ)) / (2 * Real.log α))
 
-/-- The irrationality measure (2) of the paper: `‖mθ‖ ≥ c_μ m^{1-μ}` for `m ≥ 1`. -/
+/-- The irrationality measure (1) of the paper: `‖mθ‖ ≥ c_μ m^{1-μ}` for `m ≥ 1`. -/
 def Measure (μ c : ℝ) : Prop :=
   1 ≤ μ ∧ 0 < c ∧ ∀ m : ℕ, 1 ≤ m → c * (m : ℝ) ^ (1 - μ) ≤ cdist (m * θ α β)
 
-/-- The two bounds of Lemma 5.2 with the constant `C_U`. -/
+/-- The two bounds of Lemma 6.2 with the constant `C_U`. -/
 def FormBound (C_U : ℝ) : Prop :=
   ∀ m e : ℕ, 1 ≤ m → 1 ≤ e →
     δ C_U m ≤ cdist (m * θ α β + y α β e) ∧
       (δ C_U m ≤ cdist (m * θ α β - y α β e) ∨ ∃ j : ℤ, m * θ α β - y α β e = j)
 
-/-- The four inequalities (3) of Lemma 5.4 for the constant `C_A`, at every `w ≥ 8`. -/
+/-- The four inequalities (3) of Lemma 6.4 for the constant `C_A`, at every `w ≥ 8`. -/
 def ConstantsHold (M : Machine) (μ c C_U : ℝ) (C_A : ℕ) : Prop :=
   2 ≤ C_A ∧ ∀ w : ℕ, 8 ≤ w →
     2 * κ α β (β ^ (C_A * w)) < δ C_U (2 * (β ^ (C_A * w) : ℕ)) ∧

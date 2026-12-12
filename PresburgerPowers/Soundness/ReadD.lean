@@ -36,7 +36,7 @@ private lemma pw_unique (β : ℕ) (hβ : 1 < β) (u i j : ℕ)
     have h4 : (u + 1) * β ≤ β ^ j * β := Nat.mul_le_mul_right β hj.1
     nlinarith [hi.2]
 
-/-- Lemma 4.1(d). -/
+/-- Lemma 5.1(d). -/
 theorem read_d (hβ : 1 < β) (hY₀ : Y₀ = (β : ℚ) ^ n₀) (hn₀ : 2 + M.R ≤ n₀) (hY : IsPow β Y)
     (hA : IsPow α A) (hC : IsPow β C) (q : Fin M.R) (h : State β M Y₀ q Y A C) :
     ∃! p : ℚ × ℚ, IsPow β p.1 ∧ IsPow β p.2 ∧ DetQ β M Y₀ q Y A C p.1 p.2 := by
