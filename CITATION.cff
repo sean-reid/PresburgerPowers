@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this formalization, please cite the paper it accompanies.
+type: software
+title: PresburgerPowers
+abstract: >-
+  A Lean 4 formalization of the undecidability of the existential-universal
+  fragment of Presburger arithmetic with two power predicates.
+authors:
+  - family-names: Reid
+    given-names: Sean
+    affiliation: San Jose State University
+repository-code: https://github.com/sean-reid/PresburgerPowers
+license: MIT
+preferred-citation:
+  type: article
+  title: The ∃∀ fragment of Presburger arithmetic with two power predicates is undecidable
+  authors:
+    - family-names: Reid
+      given-names: Sean
+      affiliation: San Jose State University
+  year: 2026
+  month: 12
+  journal: arXiv preprint arXiv:2612.19489
+  doi: 10.48550/arXiv.2612.19489
+  url: https://arxiv.org/abs/2612.19489
